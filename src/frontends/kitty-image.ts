@@ -12,6 +12,7 @@ import {
   getCapabilities,
   getPngDimensions,
   renderImage,
+  setCapabilityOverrides,
   type ImageProtocol,
 } from '@earendil-works/pi-tui';
 import { hash, memoLines, tokenHex } from '../common.ts';
@@ -27,9 +28,16 @@ export function detectImageProtocol(): ImageProtocol {
 
 let imageProtocolOverride: ImageProtocol | undefined;
 
-/** 测试钩子：强制协议检测结果（undefined 恢复真实检测）。 */
+/**
+ * 测试钩子：强制协议检测结果（undefined 恢复真实检测）。
+ * pi-tui 的 renderImage 内部自己跑 getCapabilities()，所以只覆盖本模块的入口判断
+ * 不够——必须同步驱动 pi-tui 的环境级检测（PI_IMAGE_PROTOCOL + resetCapabilities）。
+ */
 export function setImageProtocolForTests(protocol: ImageProtocol | undefined) {
   imageProtocolOverride = protocol;
+  // pi-tui 的 renderImage 内部自己跑 getCapabilities()——env 来不及生效时
+  //（进程已跑过检测），用显式 override 才能同步。
+  setCapabilityOverrides({ images: protocol === undefined ? undefined : protocol } as never);
 }
 
 function currentProtocol(): ImageProtocol {
