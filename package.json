@@ -1,0 +1,67 @@
+{
+  "name": "@jeremy-hibiki/pi-mermaid-preview",
+  "version": "0.1.0",
+  "description": "Render mermaid diagrams inline in pi's terminal: pele SVG via Kitty/iTerm2 inline images, or ASCII/Unicode art via beautiful-mermaid.",
+  "homepage": "https://github.com/Jeremy-Hibiki/pi-mermaid-preview#readme",
+  "bugs": {
+    "url": "https://github.com/Jeremy-Hibiki/pi-mermaid-preview/issues"
+  },
+  "license": "MIT",
+  "author": "Jeremy Jiang <JeremyJiang430@outlook.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jeremy-Hibiki/pi-mermaid-preview.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "dev": "vp pack --watch",
+    "test": "vp test",
+    "check": "vp check",
+    "prepublishOnly": "vp run build",
+    "prepare": "vp config"
+  },
+  "dependencies": {
+    "beautiful-mermaid": "^1.1.3",
+    "lovely-mermaid": "^0.3.3",
+    "pele": "^1.13.0"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "^1.7.0",
+    "@earendil-works/pi-tui": "^1.7.0",
+    "@types/node": "^26.6.5",
+    "tsrs": "7.1.0-beta.tsrs9",
+    "typescript": "^7.0.2",
+    "vite-plus": "catalog:"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": ">=1.5.0 <2"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.26.0",
+      "onFail": "download"
+    }
+  },
+  "inlinedDependencies": {
+    "@earendil-works/pi-tui": "1.7.0",
+    "marked": "18.0.11",
+    "marked-cjk-friendly": "0.1.2"
+  },
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  }
+}
