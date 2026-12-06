@@ -42,7 +42,19 @@ jobs:
       - name: Test
         run: pnpm test
 
+      - name: Resolve dist-tag
+        id: dt
+        run: |
+          if [ -n "${{ inputs.dist_tag }}" ]; then
+            tag="${{ inputs.dist_tag }}"
+          elif echo "${GITHUB_REF_NAME}" | grep -qE 'alpha|beta|rc|next|pre'; then
+            tag="beta"
+          else
+            tag="latest"
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
       - name: Publish
-        run: pnpm publish --access public --provenance
+        run: pnpm publish --access public --provenance --tag "${{ steps.dt.outputs.tag }}" --no-git-checks
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

@@ -1,6 +1,6 @@
 {
   "name": "@jeremy-hibiki/pi-mermaid-preview",
-  "version": "0.1.0",
+  "version": "0.1.0-beta.0",
   "description": "Render mermaid diagrams inline in pi's terminal: pele SVG via Kitty/iTerm2 inline images, or ASCII/Unicode art via beautiful-mermaid.",
   "homepage": "https://github.com/Jeremy-Hibiki/pi-mermaid-preview#readme",
   "bugs": {
