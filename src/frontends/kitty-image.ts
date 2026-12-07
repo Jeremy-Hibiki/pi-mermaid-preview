@@ -74,8 +74,15 @@ export function buildImageLines(
   const marginRaw = Number(process.env.PI_MERMAID_IMAGE_MARGIN);
   const margin = Number.isFinite(marginRaw) && marginRaw >= 0 ? Math.floor(marginRaw) : 4;
   const maxWidth = Math.max(1, availableWidthCells - margin * 2);
+  // 不放大：pi-tui 的 renderImage 会把小图撑到 maxWidthCells（scale 无上限），
+  // 这里把 maxWidthCells 压到不超过图像自然宽度对应的列数，scale 封顶 1。
+  // 终端单元格默认 9px 宽（pi-tui calculateImageCellSize 同款假设），
+  // 无法查询真实值时这是通用近似；超宽图仍按 maxWidth 缩小（不可避免）。
+  const CELL_WIDTH_PX = 9;
+  const naturalColumns = Math.ceil(dims.widthPx / CELL_WIDTH_PX);
+  const cappedWidth = Math.max(1, Math.min(maxWidth, naturalColumns));
   const result = renderImage(base64, dims, {
-    maxWidthCells: maxWidth,
+    maxWidthCells: cappedWidth,
     imageId: protocol === 'kitty' ? allocateImageId() : undefined,
     moveCursor: false,
   });
